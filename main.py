@@ -71,6 +71,25 @@ def dis(x1, y1, x2, y2):
     return math.sqrt((x1 - x2) ** 2 + (y1 - y2) ** 2)
 
 
+class Shop:
+    def __init__(self):
+        self.hitbox = [0, 0, 0, 0]
+
+    def update(self):
+        self.hitbox = [
+            scrWight * 12.5 / 100,
+            scrHeight * 12.5 / 100,
+            scrWight * 75 / 100,
+            scrHeight * 75 / 100,
+        ]
+
+    def display(self):
+        pygame.draw.rect(screen, YELLOW, self.hitbox)
+
+
+shop = Shop()
+
+
 class Map:
     def __init__(self):
         # self.image = pygame.image.load("map.png").convert_alpha()
@@ -274,6 +293,7 @@ def Gameupdate():
     #     Wall(-map.canh / 2 - 500, map.canh / 2, 500, map.canh),
     #     Wall(-map.canh / 2 + map.canh, map.canh / 2, 500, map.canh),
     # ]
+    shop.update()
     tmp = pygame.display.Info()
     Desktopsize = (tmp.current_w, tmp.current_h)
     if not fullscreen:
@@ -605,6 +625,8 @@ def Display():
         w.Display()
     screen.blit(text, (300, 0))
     player.health_display()
+    if Inshop:
+        shop.display()
 
 
 walls = [
@@ -613,6 +635,8 @@ walls = [
     Wall(-map.canh / 2, map.canh / 2 + 500, map.canh, 500),
     Wall(-map.canh / 2, map.canh / 2 - map.canh, map.canh, 500),
 ]
+
+Inshop = False
 
 
 def Enemy_process():
@@ -686,6 +710,8 @@ while gamerunning:
                 enemys.append(Ghost(rand(1, 1000), rand(1, 1000), 50))
             if event.key == pygame.K_ESCAPE:
                 gamerunning = False
+            if event.key == pygame.K_f:
+                Inshop = not Inshop
             if event.key == pygame.K_F11:
                 fullscreen = not fullscreen
                 if fullscreen:
